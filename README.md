@@ -9,6 +9,7 @@ Practice managing devices with Microsoft Intune and Microsoft Entra ID in a tria
 - Set up the Apple MDM push certificate and Managed Google Play.
 - Raised the device limit from 5 to 15 and blocked macOS enrollment (course simulation).
 - Created a compliance policy for a New York group.
+- Created a Conditional Access policy for high-risk Android sign-ins.
 
 ## Problem I solved: enrollment
 The MDM user scope was not set to All. I set it to All, disconnected the work account, restarted the VM and enrolled it again.
@@ -40,3 +41,8 @@ An Intune sync failed with error 0x80072ee7. A DNS lookup timed out, and `ipconf
 
 ![Duplicate IP address](11-duplicate-ip.png)
 ![Release and renew fixes the address](12-ip-renewed.png)
+
+## Conditional Access policy
+Created a policy that blocks access from Android devices when both user risk and sign-in risk are high. I excluded my own account to avoid a lockout. After the exercise, I turned the policy off and re-enabled security defaults.
+
+![Conditional Access policy](13-conditional-access.png)
